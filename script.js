@@ -181,7 +181,7 @@ function thumb(l) {
   const bg = `${p ? `url('${esc(p)}'),` : ''}linear-gradient(135deg,${a},${b})`;
   return `<div class="thumb${p ? ' photo' : ''}" data-ini="${esc(initials(l.game))}" style="background-image:${bg}">${gameLogo(l.game, 40)}${l.status === 'sold' ? '<span class="tag">Vendido</span>' : ''}<b>${esc(l.game)}</b></div>`;
 }
-const cardHTML = l => `<article class="card" data-id="${l.id}">${thumb(l)}<div class="card-body"><h3>${esc(l.title)}</h3><div class="chips"><span class="chip">${esc(l.rank || 'Sem rank')}</span></div><div class="card-foot"><span class="price">${brl(l.price)}</span><span class="seller">${esc(l.sellerName)}</span></div></div></article>`;
+const cardHTML = l => `<article class="card" data-id="${l.id}">${thumb(l)}<div class="card-body"><h3>${esc(l.title)}</h3><div class="chips"><span class="chip">${esc(l.rank || 'Sem rank')}</span></div><div class="card-foot"><span class="price">${brl(l.price)}</span><span class="seller"><i class="sav">${esc((l.sellerName || "?")[0].toUpperCase())}</i>${esc(l.sellerName)}</span></div></div></article>`;
 
 function openModal(id) {
   const l = cache[id]; if (!l) return;
